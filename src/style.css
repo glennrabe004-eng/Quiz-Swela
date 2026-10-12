@@ -1,0 +1,377 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  ::selection {
+    background: theme("colors.quizlet.blue");
+    color: white;
+  }
+}
+
+/* ==========================================================================
+   Quiz-Swela Semantic Design System & 5 Distinct Themes
+   ========================================================================== */
+
+:root,
+[data-theme="dark"],
+body.theme-dark {
+  --bg-main: #0b1320;
+  --bg-card: #172236;
+  --bg-subtle: #121b2d;
+  --bg-header: rgba(11, 19, 32, 0.95);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-main: #26354f;
+  --accent-primary: #2563eb;
+  --accent-hover: #1d4ed8;
+  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+  --input-bg: #172236;
+  --input-border: #26354f;
+  --overlay-bg: rgba(0, 0, 0, 0.75);
+}
+
+[data-theme="classic"],
+body.theme-classic {
+  --bg-main: #f0f4f8;
+  --bg-card: #ffffff;
+  --bg-subtle: #e2e8f0;
+  --bg-header: rgba(240, 244, 248, 0.95);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-main: #cbd5e1;
+  --accent-primary: #2563eb;
+  --accent-hover: #1d4ed8;
+  --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --overlay-bg: rgba(15, 23, 42, 0.65);
+}
+
+[data-theme="emerald"],
+body.theme-emerald {
+  --bg-main: #edf5f1;
+  --bg-card: #ffffff;
+  --bg-subtle: #dbece4;
+  --bg-header: rgba(237, 245, 241, 0.95);
+  --text-main: #142e23;
+  --text-muted: #436354;
+  --border-main: #bcd4c8;
+  --accent-primary: #059669;
+  --accent-hover: #047857;
+  --card-shadow: 0 4px 20px -2px rgba(20, 46, 35, 0.08);
+  --input-bg: #ffffff;
+  --input-border: #bcd4c8;
+  --overlay-bg: rgba(20, 46, 35, 0.65);
+}
+
+[data-theme="sunset"],
+body.theme-sunset {
+  --bg-main: #faf6f0;
+  --bg-card: #ffffff;
+  --bg-subtle: #f4eadc;
+  --bg-header: rgba(250, 246, 240, 0.95);
+  --text-main: #2d1f17;
+  --text-muted: #6b5649;
+  --border-main: #e6d7c5;
+  --accent-primary: #ea580c;
+  --accent-hover: #c2410c;
+  --card-shadow: 0 4px 20px -2px rgba(45, 31, 23, 0.08);
+  --input-bg: #ffffff;
+  --input-border: #e6d7c5;
+  --overlay-bg: rgba(45, 31, 23, 0.65);
+}
+
+[data-theme="cyber"],
+body.theme-cyber {
+  --bg-main: #f3f0f9;
+  --bg-card: #ffffff;
+  --bg-subtle: #e6def3;
+  --bg-header: rgba(243, 240, 249, 0.95);
+  --text-main: #261435;
+  --text-muted: #5c4570;
+  --border-main: #d6cbe3;
+  --accent-primary: #7c3aed;
+  --accent-hover: #6d28d9;
+  --card-shadow: 0 4px 20px -2px rgba(38, 20, 53, 0.08);
+  --input-bg: #ffffff;
+  --input-border: #d6cbe3;
+  --overlay-bg: rgba(38, 20, 53, 0.65);
+}
+
+html,
+body,
+#app {
+  background-color: var(--bg-main) !important;
+  color: var(--text-main) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+.card-scene {
+  perspective: 2000px;
+}
+
+.card-flip {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-flip.is-flipped {
+  transform: rotateX(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-flip {
+    transition: none;
+  }
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: inherit;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-face--back {
+  transform: rotateX(180deg);
+}
+
+/* Status dot */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+/* Swipe animations */
+.swipe-left {
+  animation: swipeLeftOut 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.swipe-right {
+  animation: swipeRightOut 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes swipeLeftOut {
+  0% {
+    transform: translateX(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(-150%) scale(0.9) rotate(-10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes swipeRightOut {
+  0% {
+    transform: translateX(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(150%) scale(0.9) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+/* Hide scrollbar for mobile sliding menus */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Notification toast */
+.notification-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(15, 23, 42, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 1000;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.notification-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .notification-toast {
+    right: 50%;
+    transform: translate(50%, 20px);
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+    bottom: 16px;
+  }
+
+  .notification-toast.show {
+    transform: translate(50%, 0);
+  }
+
+  .card-scene {
+    min-height: 280px;
+    height: 48vh;
+    max-height: 420px;
+  }
+}
+
+/* Touch active styles */
+@media (hover: none) and (pointer: coarse) {
+
+  button,
+  input,
+  select,
+  label {
+    touch-action: manipulation;
+  }
+}
+
+/* Fade animations */
+.fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fade-out {
+  animation: fadeOut 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+#app {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Touch target optimizations */
+@media (max-width: 767.98px) {
+
+  #mark-known,
+  #mark-unknown,
+  #prev-card,
+  #next-card {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .card-face p {
+    font-size: 1.5rem;
+  }
+}
+
+.bg-radial-vignette {
+  background: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+/* Philippine Daily Trivia Modal Animation */
+.trivia-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.35s ease-out forwards;
+}
+
+.trivia-card {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-main);
+  padding: 2rem;
+  border-radius: 20px;
+  max-width: 460px;
+  width: 90%;
+  position: relative;
+  box-shadow: var(--card-shadow);
+  text-align: center;
+}
+
+.trivia-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.06);
+  transition: all 0.2s;
+}
+
+.dark .trivia-close {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.trivia-close:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Avatar Presets Grid */
+.avatar-option {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.avatar-option:hover {
+  transform: scale(1.1);
+}
+
+.avatar-option.selected {
+  ring: 4px;
+  ring-color: #3b82f6;
+  transform: scale(1.08);
+}
